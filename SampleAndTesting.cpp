@@ -13,19 +13,23 @@
 
 #include <assert.h>
 #include <cstring>
+#include <iostream>
 #include "DaviesMeyerHash.h"
 #include "Protocol.h"
 #include "UnitTest.h"
 
+using namespace std;
+
 
 int main()
 {
-   char plaintext[32+1];  
+   char plaintext[32+1+32];  //Payload, Nullchar and Hash Nonce
 
    strcpy(plaintext,"0123456789012345678901234567890");
 
    uint8_t hash[32];   
-   DM_Hash::hash((uint8_t*) plaintext,32,hash);
+   DM_Hash dmHasher;
+   dmHasher.hash((uint8_t*) plaintext,32,hash);
 
    Util::dumpHex(hash,32); 
 
@@ -33,15 +37,17 @@ int main()
    strcpy(testInput,"helloWorld");
 
 
+
    uint8_t* authPlaintext(NULL);
    uint32_t length(0);
-   Util::dumpHex((uint8_t*)testInput,strlen(testInput));
+   int laengeTI = strlen(testInput);
+   Util::dumpHex((uint8_t*)testInput,laengeTI);
    MST_Hash mstHash;
-   if(mstHash.createAuthPlaintext( (uint8_t*)testInput,strlen(testInput)+1,&authPlaintext,&length) )
+   if(mstHash.createAuthPlaintext( (uint8_t*)testInput,laengeTI+1,&authPlaintext,&length) )
    {
       Util::dumpHex(authPlaintext,length);
    }
-   else cout << "failure" << endl;
+   else cout << "failure 1" << endl;
 
    uint8_t* plaintextBack;  
    uint32_t lengthPT;

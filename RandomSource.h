@@ -25,29 +25,39 @@
 */
 class RandomSource
 {
+    int randomFH;
+   
 public:
+    RandomSource(bool& success):randomFH(-111)
+    {
+       randomFH = ::open("/dev/urandom", O_RDONLY);
+       if (randomFH >= 0) success = true;
+       else success = false;
+    }
+    ~RandomSource()
+    {
+      if (randomFH >= 0) { ::close(randomFH); }
+      randomFH = -333;
+    }
     bool getRandomNumber128(uint8_t* destination)
     {
-        int randomFH = open("/dev/urandom", O_RDONLY);
         if (randomFH >= 0)
         {
-            ssize_t result = read(randomFH, destination, 16);
-            close(randomFH);
+            ssize_t result = ::read(randomFH, destination, 16);
             if (result == 16) return true;
         }
         return false;//might be too aggressive(if read reads less than 16 octets), but fails securely
     }
     bool getRandomNumber256(uint8_t* destination)
     {
-        int randomFH = open("/dev/urandom", O_RDONLY);
         if (randomFH >= 0)
         {
-            ssize_t result = read(randomFH, destination, 32);
-            close(randomFH);
+            ssize_t result = ::read(randomFH, destination, 32);
             if (result == 32) return true;
         }
         return false;
     }
+
 };
 
 #endif

@@ -11,6 +11,7 @@
 
 #include <limits.h>
 #include <stdint.h>
+#include <iostream>
 #include "DaviesMeyerHash.h"
 #include "Util.h"
 #include "RandomSource.h"
@@ -22,6 +23,9 @@
 #define AES_KEY_SIZE_HALF (AES_KEY_SIZE / 2)
 #define AES_KEY_SIZE_BITS (AES_KEY_SIZE*8)
 #define COUNTER_SIZE 16
+#define HashNonceSize 32
+
+using namespace std;
 
 
 /* Class for generating and checking the AuthPlaintext PDU(Protocol Data Unit). 
@@ -34,9 +38,18 @@ class MST_Hash
 {
    uint8_t* _outputBuffer; 
    uint32_t _outputBufferSize;
+   DM_Hash dmHasher;
+   bool rsInitialized;
+   RandomSource randomSource;
 public:
-   MST_Hash():_outputBuffer(NULL),_outputBufferSize(0)
+   MST_Hash():_outputBuffer(NULL),_outputBufferSize(0), rsInitialized(false), randomSource(rsInitialized)
    {
+        if(rsInitialized == false)
+        {
+           cerr << "Failed to create RandomSource. Terminating" << endl;
+           ::exit(-1);
+        }
+        //cout << "Stelle MST_Hash" << endl;
    }
 
    
@@ -50,19 +63,20 @@ public:
                             uint8_t** outputBuffer,  //typically a reference to a pointer
                             uint32_t* outputSize)    //typically a reference to a uint32_t 
    {
-        if( (length == 0) || (length > (UINT_MAX-32-4) ) )
-        {
-          cout << "Error 1 in createAuthPlaintext" << endl;
-          return false;
-        }
 
         //cout << "length:" << length << endl;
 
-        uint32_t oktetsMitLaengenAnzeiger = length + 4;
+        uint32_t oktetsMitLaengenAnzeiger = length + 4; //payload plus length indicator
 
         uint32_t laengePadding = HashWordSize - (oktetsMitLaengenAnzeiger % HashWordSize);
 
-        uint32_t neededSize = oktetsMitLaengenAnzeiger + laengePadding + HashWordSize;
+        if( (length == 0) || (length > (UINT_MAX - laengePadding - HashWordSize - HashNonceSize - 32) ) )
+        {
+          cerr << "Error 1 in createAuthPlaintext" << endl;
+          return false;
+        }
+
+        uint32_t neededSize = oktetsMitLaengenAnzeiger + laengePadding + HashWordSize + HashNonceSize;
 
         //cout << "neededSize: " << neededSize << endl;
  
@@ -97,13 +111,14 @@ public:
            _outputBuffer[pos]=0;
         }
 
-        
-        
+        //insert the Hash Nonce
+        if(randomSource.getRandomNumber256(_outputBuffer+pos) != true) { return false; }
+        pos += HashNonceSize;
 
         //cout << "pos:" << pos << endl;
        
          
-        if( DM_Hash::hash(_outputBuffer,pos,_outputBuffer+pos) == false)
+        if( dmHasher.hash(_outputBuffer,pos,_outputBuffer+pos) == false)
         {
            return false;
         }
@@ -127,20 +142,20 @@ public:
       *plaintext = NULL;
       if( (length < (2*HashWordSize)) || ((length % HashWordSize) != 0) )
       {
-        cout << "illegal PDU size" << endl;
+        cerr << "illegal PDU size" << endl;
         return false;
       }
       uint8_t computedHash[HashWordSize];
 
       //cout << "checkAndExtractPlaintext length-HashWordSize=" << (length-HashWordSize) << endl;
 
-      if(DM_Hash::hash(authPlaintext,length - HashWordSize,computedHash) )
+      if(dmHasher.hash(authPlaintext,length - HashWordSize ,computedHash) )
       {
-         uint32_t authenticatedLength = length - HashWordSize; 
+         uint32_t authenticatedLength = length - HashWordSize ; 
          if( timing_insensitive_memcmp(computedHash,authPlaintext+authenticatedLength,HashWordSize)  )
          {
             Util::octets2Int(authPlaintext,lengthPlaintext);
-            if( (*lengthPlaintext) < (length - HashWordSize) )
+            if( (*lengthPlaintext) < (length - HashWordSize - HashNonceSize) )
             {
                *plaintext = authPlaintext+4;
                return true;
@@ -273,7 +288,13 @@ public:
    //create the session key, which the partner uses for sending and we use for receiving
    bool createReceivingKey(uint8_t* encryptedOwnKey32)
    {
-        RandomSource rs;
+        bool erfolg(false);
+        RandomSource rs(erfolg);
+        if(erfolg == false)
+        {
+           cerr << "Could not create Random Source. Fatal" << endl;
+           ::exit(-1);
+        }
         if( rs.getRandomNumber256(_sessionKeyReceive) )
         {
            //Util::dumpHex(_sessionKeyReceive,32);
@@ -363,7 +384,7 @@ public:
    {
        if( !_sendingKeyReceived)
        {
-           cout << "Sending key has not yet been received and installed !" << endl;
+           cerr << "Sending key has not yet been received and installed !" << endl;
            return false;
        }
         

@@ -18,6 +18,7 @@
 #define HashWordSizeBits (HashWordSize * 8)
 
 
+
 /* Implement the Davies-Meyer Hash Function based on AES */
 class DM_Hash
 {

@@ -4,18 +4,19 @@
 
 VPATH:=./aes
 
-CFLAGS= -g -Wall
+CFLAGS= -g -Wall -lstd
 #For production: CFLAGS= -O2 -Wall
 GPP_FLAGS = -g -Wall
 
-OBJECTS = aes.o SampleAndTesting.o UnitTest.o GeneralUtil.o
+OBJECTS = ./aes/aes.o SampleAndTesting.o UnitTest.o GeneralUtil.o
 
 OBJECTS_EXAMPLE = aes.o Example1.o
 
 
 aes.c:aes.h
 
-SampleAndTesting.o:Protocol.h aes.h GeneralUtil.h  DaviesMeyerHash.h
+SampleAndTesting:$(OBJECTS)
+	g++ $(GPP_FLAGS) -I./aes -o $@ $(OBJECTS)
 
 UnitTest.o:Protocol.h RandomSource.h TCPUtil.h UnitTest.h Util.h GeneralUtil.h DaviesMeyerHash.h
 
