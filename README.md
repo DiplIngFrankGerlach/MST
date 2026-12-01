@@ -2,7 +2,6 @@
 
 Autor: Dipl. Ing. Frank Gerlach (https://di-fg.de)
 
-WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
 
 ## Übersicht
 Eine Vielzahl moderner Systeme muss über Funkverbindungen oder unsichere Fernmeldenetze ferngesteuert werden. 
@@ -15,7 +14,6 @@ sicheren Chiffriersystems können alle diese Systeme sicher ferngesteuert werden
  - unterschiedliche Verschlüsselung identischer Klartexte
  - verhindert Abspielangriffe(Replay Attack)
 
-WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
 
 ## Chiffriertechnik
 Rein symmetrisches Chiffriersystem(auf Grundlage von z.B. AES, 3DES, LIBELLE)
