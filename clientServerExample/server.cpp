@@ -3,8 +3,6 @@
 * A simple server, demonstrating the use of the MST crypto library 
 *
 *
-* Free for non-Commercial Use. Commercial Use requires a license from the author.
-*
 * Copyright (C) 2026 Frank Gerlach, frank.gerlach@di-fg.de
 *
 **********************************************************************************/

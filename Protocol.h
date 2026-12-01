@@ -155,7 +155,7 @@ public:
          if( timing_insensitive_memcmp(computedHash,authPlaintext+authenticatedLength,HashWordSize)  )
          {
             Util::octets2Int(authPlaintext,lengthPlaintext);
-            if( (*lengthPlaintext) < (length - HashWordSize - HashNonceSize) )
+            if( (*lengthPlaintext) <= (length - HashWordSize - HashNonceSize - 4) )
             {
                *plaintext = authPlaintext+4;
                return true;
@@ -394,7 +394,7 @@ public:
          {
             //apply masking
             uint8_t aes_zaehler[AES_WORDSIZE];
-            aes_encrypt(_CounterOwn,aes_zaehler,_aesSchedulePartnerSending,HashWordSize);
+            aes_encrypt(_CounterOwn,aes_zaehler,_aesSchedulePartnerSending,AES_KEY_SIZE_BITS);
             for(uint8_t j=0; j < AES_WORDSIZE; j++)
             {
                (*securedMessage)[i+j] ^= aes_zaehler[j];

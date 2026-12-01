@@ -1,8 +1,6 @@
 /*********************************************************************************
 * A work queue for multithreaded operation
 *
-* Free for non-Commercial Use. Commercial Use requires a license from the author.
-*
 * Copyright (C) 2017 Frank Gerlach, frankgerlach.tai@gmx.de
 *
 **********************************************************************************/

@@ -1,15 +1,11 @@
 /*********************************************************************************
 * Minimal Secure Transport Library
 *
-* Free for non-Commercial Use. Commercial Use requires a license from the author.
-*
 * Copyright (C) 2026 Frank Gerlach, frank.gerlach@di-fg.de
 *
 **********************************************************************************/
 
-MST Cipher System, Version 2.9
-
-WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
+MST Cipher System, Version 2.10
 
 
 Begriffsbestimmungen
@@ -21,19 +17,15 @@ DAVIES_MEYER[i] = AES(Klartext[i],DAVIES_MEYER[i-1]) XOR DAVIES_MEYER[i-1]
 
 DAVIES_MEYER[-1] = 0
 
-GesicherterKlartext = Laenge(Klartext) Klartext Padding32 DAVIES_MEYER(Laenge(Klartext) Klartext Padding32)
+GesicherterKlartext = Laenge(Klartext) Klartext Padding32 HashNonce256 DAVIES_MEYER(Laenge(Klartext) Klartext Padding32 HashNonce256)
 
 Padding32 = Oktets mit Wert 0, bis zur Auffüllung der PDU auf eine Länge
             von einem Vielfachen von 32
 
-WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-ACHTUNG: ChatGPT weisst hier auf eine Known-/Guessed-Plaintext-Attacke von Klartext hin !
-Das ist ein valider Einwand, welcher in Protokollversion 2.10 behoben werden wird.
-Lösung ist die Einfügung von 16 oktets geheimem Zufall in GesicherterKlartext. 
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 
 Laenge(Klartext) = 4 Oktets, welche als 32 bit Ganzzahl die Länge des Klartextes angeben
+
+HashNonce256 = 32 Oktets kryptografisch starker Zufall
 
 
 Sitzungs_Schlüssel_verschlüsselt = AES(Symmetrischer_Schlüssel,zufall_32_oktet)
