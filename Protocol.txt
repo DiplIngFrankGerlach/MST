@@ -9,6 +9,8 @@
 
 MST Cipher System, Version 2.9
 
+WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
+
 
 Begriffsbestimmungen
 ====================
@@ -24,6 +26,7 @@ GesicherterKlartext = Laenge(Klartext) Klartext Padding32 DAVIES_MEYER(Laenge(Kl
 Padding32 = Oktets mit Wert 0, bis zur Auffüllung der PDU auf eine Länge
             von einem Vielfachen von 32
 
+WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 ACHTUNG: ChatGPT weisst hier auf eine Known-/Guessed-Plaintext-Attacke von Klartext hin !
 Das ist ein valider Einwand, welcher in Protokollversion 2.10 behoben werden wird.
