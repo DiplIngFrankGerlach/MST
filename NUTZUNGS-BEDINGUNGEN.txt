@@ -1,0 +1,27 @@
+Nutzungsbedingungen der MST-Bibiliothek
+=======================================
+
+1.) Die Nutzung der MST-Bibliothek ist für alle Zwecke
+    kostenlos. Sie kann in kommerziellen und kostenlosen
+    Software-Projekten benutzt werden.
+
+2.) Der Nutzer übernimmt alle Risiken der Verwendung von MST.
+    Insbesondere übernimmt der Benutzer alle Folgen von
+    Programmierfehlern innerhalb von MST.
+    Ein Schadenersatzanspruch gegen den Autor Frank Gerlach
+    besteht nicht.
+
+3.) Es wurde keine Sicherheitslücke oder Programmierfehler
+    bewusst in MST eingebracht. Allerdings wurde auch kein
+    mathematischer Korrektheitsbeweis geführt.
+
+Der Autor
+
+Frank Gerlach
+Kirchstr 11
+74336 Brackenheim
+Deutschland
+Email: frank.gerlach@di-fg.de
+
+
+
