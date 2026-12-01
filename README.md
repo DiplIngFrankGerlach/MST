@@ -26,7 +26,6 @@ Aufgrund minimalem Umfangs mathematisch als korrekt beweisbar. Im Gegensatz dazu
 80 bis 200 mal größer und sehr schwer als korrekt(=sicher) zu beweisen. In der Vergangenheit hatten alle
 SSL-Systeme schwerste Sicherheitslücken wie z.B. HEARTBLEED
 
-WARNING: IMPLEMENTATION INSECURE AND NOT YET READY !
 
 ## Ideale Applikationen:
 - Satelliten-Steuerung
