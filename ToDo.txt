@@ -1,2 +1,0 @@
-+ Wire Protocol
-+ Exceptions in case of heap memory exhaustion
